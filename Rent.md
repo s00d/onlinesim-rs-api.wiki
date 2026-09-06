@@ -37,11 +37,11 @@ async fn main() -> onlinesim_rs_api::Result<()> {
 
 ## get [[docs ru](https://onlinesim.io/docs/api/ru#getrentnum)] [[docs en](https://onlinesim.io/docs/api/en#getrentnum)]
 
-Rent a new number (defaults: country `7`, days `1`, extension `false`).
+Rent a new number (defaults: country `1`, days `1`, extension `false`).
 
 | Params | Default | Description |
 |--------|:-------:|-------------|
-| `country` | `7` | via `get_with` |
+| `country` | `1` | via `get_with` |
 | `days` | `1` | rent days |
 | `extension` | `false` | auto extension |
 

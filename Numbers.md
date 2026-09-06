@@ -57,13 +57,13 @@ Get a new number for a service. Returns `tzid`.
 | Params | Default | Description |
 |:------:|:-------:|:-----------:|
 | `service` | required | service slug |
-| `country` | `7` | country dial code (`get_with`) |
+| `country` | `1` | country dial code (`get_with`) |
 | `reject` | `[]` | exclusion list (`get_with`) |
 | `extension` | `false` | extension flag (`get_with`) |
 
 ```rust
 numbers.get("telegram").await?;
-numbers.get_with(GetNumberParams::new("telegram").country(7)).await?;
+numbers.get_with(GetNumberParams::new("telegram").country(1)).await?;
 ```
 
 ***
@@ -86,7 +86,7 @@ Get service price.
 | Params | Default | Description |
 |:------:|:-------:|:-----------:|
 | `service` | required | service slug |
-| `country` | `7` | via `price_in` |
+| `country` | `1` | via `price_in` |
 
 ***
 
