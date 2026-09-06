@@ -56,9 +56,13 @@ cargo run --example mock_sms_flow --features mock
 |--------|---------|
 | `script_sms(SmsScript)` | Queue number + SMS code delivery |
 | `fail_no_number(service)` | Force `NO_NUMBER` on `getNum` |
+| `fail_balance(code)` | Next `getBalance` returns an API error once |
 | `set_balance(...)` | Control `getBalance` |
-| `client()` | Preconfigured `Client` pointed at the mock |
+| `client()` | Preconfigured async `Client` pointed at the mock |
+| `client_blocking()` | Preconfigured blocking client (feature `blocking`) |
 | `base_url()` | Base URL for a custom `ClientBuilder` |
+
+Crate integration tests (`tests/api_mock.rs`) use this same module — the one consumers get after crates.io publish.
 
 Covered endpoints include balance/profile, numbers (`getNum` / `getState` / close / revise / price / tariffs), free list, and rent get/state/close/tariffs.
 
