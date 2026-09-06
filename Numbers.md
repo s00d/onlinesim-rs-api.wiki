@@ -142,14 +142,16 @@ Close and ban the number (`ban=1`).
 
 ## wait_code
 
-Poll `state_one` until an SMS code arrives.
+Wait until an SMS code arrives for `tzid`.
+
+Concurrent `wait_code` calls on the **same client** share one background poller that calls `state()` (all active numbers) once per tick and fans results out by `tzid`. The poller starts with the first waiter and stops when none remain.
 
 | Field | Default | Description |
 |:-----:|:-------:|:-----------:|
-| `interval_secs` | `3` | poll interval in **seconds** |
-| `max_attempts` | `10` | attempt limit |
+| `interval_secs` | `3` | poll interval in **seconds** (shared poller uses the **minimum** among waiters) |
+| `max_attempts` | `10` | attempt limit **per waiter** |
 | `not_end` | `false` | call `next` instead of `close` |
-| `full_message` | `false` | request full message text |
+| `full_message` | `false` | request full message text (if any waiter sets this, the batch poll uses it) |
 
 ***
 
