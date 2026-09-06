@@ -57,6 +57,8 @@ List active rent numbers.
 
 Get one rent by `tzid`.
 
+> **Warning:** Prefer `state()` and filter by `tzid` locally. Fetching all active rents in one request is cheaper and less likely to hit rate limits than polling each number separately.
+
 | Params | Default | Description |
 |:------:|:-------:|:-----------:|
 | `tzid` | required | operation id |

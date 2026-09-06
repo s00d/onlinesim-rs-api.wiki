@@ -110,6 +110,8 @@ State for one `tzid` (defaults: `message_to_code=1`, `msg_list=true`, `clean=tru
 
 Use `state_one_with` for explicit flags.
 
+> **Warning:** Prefer `state()` and filter by `tzid` locally. Fetching all active numbers in one request is cheaper and less likely to hit rate limits than polling each number separately.
+
 ***
 
 ## next [[docs ru](https://onlinesim.io/docs/api/ru#setoperationrevise)] [[docs en](https://onlinesim.io/docs/api/en#setoperationrevise)]
