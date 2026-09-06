@@ -16,8 +16,8 @@
 
 ## HELP
 
-[Full English docs](https://onlinesim.io/docs/api/en)
+[Full English docs](https://onlinesim.io/openapi_docs/Onlinesim-API-UN/info)
 
-[Full Russian docs](https://onlinesim.io/docs/api/ru)
+[Full Russian docs](https://onlinesim.io/openapi_docs/ru/Onlinesim-API-UN/info)
 
 [docs.rs](https://docs.rs/onlinesim-rs-api)
