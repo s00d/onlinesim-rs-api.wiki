@@ -48,3 +48,15 @@ Get payment history / paylist payload.
 ## create_empty
 
 Create an empty payment (`pay/createEmpty`, no `.php` suffix). Accepts a JSON object of parameters.
+
+***
+
+## set_webhook_url / clear_webhook_url
+
+Save or clear the profile webhook URL (`POST profile.php`). See [Webhooks](Webhooks).
+
+***
+
+## webhook_logs
+
+Paginated delivery history (`GET webhook-logs`). See [Webhooks](Webhooks).

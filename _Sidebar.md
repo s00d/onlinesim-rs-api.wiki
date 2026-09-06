@@ -8,6 +8,8 @@
 
 [User](https://github.com/s00d/onlinesim-rs-api/wiki/User)
 
+[Webhooks](https://github.com/s00d/onlinesim-rs-api/wiki/Webhooks)
+
 [Free](https://github.com/s00d/onlinesim-rs-api/wiki/Free)
 
 [Mock](https://github.com/s00d/onlinesim-rs-api/wiki/Mock)

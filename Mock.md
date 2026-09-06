@@ -64,6 +64,6 @@ cargo run --example mock_sms_flow --features mock
 
 Crate integration tests (`tests/api_mock.rs`) use this same module — the one consumers get after crates.io publish.
 
-Covered endpoints include balance/profile, numbers (`getNum` / `getState` / close / revise / price / tariffs), free list, and rent get/state/close/tariffs.
+Covered endpoints include balance/profile, `profile` (webhook URL save), `webhook-logs`, numbers (`getNum` / `getState` / close / revise / price / tariffs), free list, and rent get/state/close/tariffs.
 
-See also [docs.rs mock module](https://docs.rs/onlinesim-rs-api/latest/onlinesim_rs_api/mock/).
+See also [Webhooks](Webhooks) and [docs.rs mock module](https://docs.rs/onlinesim-rs-api/latest/onlinesim_rs_api/mock/).
