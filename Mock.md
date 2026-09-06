@@ -1,10 +1,14 @@
-[[<< go back](https://github.com/s00d/onlinesim-rs-api/wiki)]
+**[Home](Home)** › Mock
 
 # Mock
 
-Built-in HTTP mock server for unit and integration tests. No real numbers and no paid API calls.
+Local HTTP mock that speaks the OnlineSim JSON protocol — no real numbers, no paid calls. Same module consumers get from crates.io (`features = ["mock"]`).
 
-Enable feature `mock`:
+**On this page:** [Install](#install) · [Example](#example) · [Helpers](#helpers) · [Coverage](#coverage)
+
+---
+
+## Install
 
 ```toml
 [dev-dependencies]
@@ -12,7 +16,14 @@ onlinesim-rs-api = { version = "0.1", features = ["mock"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
-# Example
+```bash
+cargo run --example mock_sms_flow --features mock
+cargo test --features "mock,blocking"
+```
+
+---
+
+## Example
 
 ```rust
 use onlinesim_rs_api::mock::{MockOnlineSim, SmsScript};
@@ -23,7 +34,7 @@ async fn main() -> onlinesim_rs_api::Result<()> {
     let mock = MockOnlineSim::start().await;
     mock.script_sms(SmsScript {
         service: "telegram".into(),
-        number: "+79001234567".into(),
+        number: "+19001234567".into(),
         code: "123456".into(),
         polls_before_code: 1,
         ..SmsScript::default()
@@ -46,24 +57,36 @@ async fn main() -> onlinesim_rs_api::Result<()> {
 }
 ```
 
-```bash
-cargo run --example mock_sms_flow --features mock
-```
+Crate tests in `tests/api_mock.rs` use this same API.
 
-# Helpers
+---
+
+## Helpers
 
 | Method | Purpose |
-|--------|---------|
+|:-------|:--------|
 | `script_sms(SmsScript)` | Queue number + SMS code delivery |
 | `fail_no_number(service)` | Force `NO_NUMBER` on `getNum` |
 | `fail_balance(code)` | Next `getBalance` returns an API error once |
 | `set_balance(...)` | Control `getBalance` |
-| `client()` | Preconfigured async `Client` pointed at the mock |
-| `client_blocking()` | Preconfigured blocking client (feature `blocking`) |
+| `client()` | Async `Client` pointed at the mock |
+| `client_blocking()` | Blocking client (feature `blocking`) |
 | `base_url()` | Base URL for a custom `ClientBuilder` |
 
-Crate integration tests (`tests/api_mock.rs`) use this same module — the one consumers get after crates.io publish.
+---
 
-Covered endpoints include balance/profile, `profile` (webhook URL save), `webhook-logs`, numbers (`getNum` / `getState` / close / revise / price / tariffs), free list, and rent get/state/close/tariffs.
+## Coverage
 
-See also [Webhooks](Webhooks) and [docs.rs mock module](https://docs.rs/onlinesim-rs-api/latest/onlinesim_rs_api/mock/).
+| Area | Endpoints |
+|:-----|:----------|
+| User | `getBalance`, `getProfile`, `profile`, `webhook-logs`, payments |
+| Numbers | `getNum`, `getState`, close / revise, price, tariffs |
+| Free | country / phone / message lists |
+| Rent | get / state / close / tariffs |
+
+See also [Webhooks](Webhooks) and [docs.rs · mock](https://docs.rs/onlinesim-rs-api/latest/onlinesim_rs_api/mock/).
+
+---
+
+| ← [Webhooks](Webhooks) | [Home →](Home) |
+|:--|--:|

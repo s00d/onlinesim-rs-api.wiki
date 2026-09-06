@@ -1,25 +1,27 @@
-[[<< go back](https://github.com/s00d/onlinesim-rs-api/wiki)]
+**[Home](Home)** › Free
 
-# Diagram
+# Free
 
-![Diagram](https://raw.githubusercontent.com/s00d/onlinesim-php-api/master/Diagrams/GetFree.png "Workflow Diagram")
+Public free numbers and their SMS inbox (no paid order).
 
-# Methods
+**On this page:** [Quick start](#quick-start) · [countries](#countries) · [numbers](#numbers) · [messages](#messages) · [free_list](#free_list)
 
 ```rust
 let free = Client::new("APIKEY")?.free();
-// free.{method}().await?
 ```
 
-# Example
+![Workflow](https://raw.githubusercontent.com/s00d/onlinesim-php-api/master/Diagrams/GetFree.png)
+
+---
+
+## Quick start
 
 ```rust
 use onlinesim_rs_api::Client;
 
 #[tokio::main]
 async fn main() -> onlinesim_rs_api::Result<()> {
-    let client = Client::new("APIKEY")?;
-    let free = client.free();
+    let free = Client::new("APIKEY")?.free();
 
     let countries = free.countries().await?;
     let country = countries[0].country;
@@ -31,33 +33,46 @@ async fn main() -> onlinesim_rs_api::Result<()> {
 }
 ```
 
-## countries [[docs ru](https://onlinesim.io/docs/api/ru#getfreecountrylist)] [[docs en](https://onlinesim.io/docs/api/en#getfreecountrylist)]
+---
 
-Get free country list.
+## countries
 
-***
+[docs ru](https://onlinesim.io/docs/api/ru#getfreecountrylist) · [docs en](https://onlinesim.io/docs/api/en#getfreecountrylist)
 
-## numbers [[docs ru](https://onlinesim.io/docs/api/ru#getfreephonelist)] [[docs en](https://onlinesim.io/docs/api/en#getfreephonelist)]
+List countries available for free numbers.
 
-Get free numbers for a country.
+---
 
-| Params | Default | Description |
-|:------:|:-------:|:-----------:|
-| `country` | required | country code |
+## numbers
 
-***
+[docs ru](https://onlinesim.io/docs/api/ru#getfreephonelist) · [docs en](https://onlinesim.io/docs/api/en#getfreephonelist)
 
-## messages [[docs ru](https://onlinesim.io/docs/api/ru#getfreemessagelist)] [[docs en](https://onlinesim.io/docs/api/en#getfreemessagelist)]
+Free numbers for a country.
 
-Get messages for a free phone (page defaults to `1`). Use `messages_page` for pagination.
+| Param | Default | Description |
+|:------|:-------:|:------------|
+| `country` | required | Country dial code |
 
-| Params | Default | Description |
-|:------:|:-------:|:-----------:|
-| `phone` | required | phone number |
-| `page` | `1` | page number (`messages_page`) |
+---
 
-***
+## messages
+
+[docs ru](https://onlinesim.io/docs/api/ru#getfreemessagelist) · [docs en](https://onlinesim.io/docs/api/en#getfreemessagelist)
+
+Messages for a free phone. Page defaults to `1`; use `messages_page` for pagination.
+
+| Param | Default | Description |
+|:------|:-------:|:------------|
+| `phone` | required | Phone number |
+| `page` | `1` | Page (`messages_page`) |
+
+---
 
 ## free_list
 
-Combined free list response (countries, numbers, messages).
+Combined response: countries, numbers, and messages in one call.
+
+---
+
+| ← [User](User) | [Webhooks →](Webhooks) |
+|:--|--:|

@@ -1,8 +1,14 @@
-[[<< go back](https://github.com/s00d/onlinesim-rs-api/wiki)]
+**[Home](Home)** › Webhooks
 
 # Webhooks
 
-OnlineSim can notify your HTTP endpoint when an SMS arrives for temporary reception (`receiving_sms`) or rent (`rent_sms`).
+Receive SMS as `POST` JSON on your URL — for temporary numbers (`receiving_sms`) and rent (`rent_sms`).
+
+**On this page:** [Configure](#configure-url) · [Payload](#incoming-payload) · [Logs](#delivery-logs) · [Mock](#mock)
+
+Related: [User](User) methods · [Mock](Mock) helpers
+
+---
 
 ## Configure URL
 
@@ -11,8 +17,7 @@ use onlinesim_rs_api::Client;
 
 #[tokio::main]
 async fn main() -> onlinesim_rs_api::Result<()> {
-    let client = Client::new("APIKEY")?;
-    let user = client.user();
+    let user = Client::new("APIKEY")?.user();
 
     user.set_webhook_url(Some("https://example.com/hooks/sms")).await?;
     // user.clear_webhook_url().await?;
@@ -23,19 +28,25 @@ async fn main() -> onlinesim_rs_api::Result<()> {
 }
 ```
 
-Uses `POST /api/profile.php` with `{ "profile": { "webhook_url": "..." } }`.  
-Pass `None` / empty string to disable. When the URL changes, the backend also updates active receive and rent operations.
+| | |
+|:--|:--|
+| **Endpoint** | `POST /api/profile.php` |
+| **Body** | `{ "profile": { "webhook_url": "..." } }` |
+| **Clear** | `None` or empty string |
+| **Side effect** | Active receive/rent ops get the new URL too |
+
+---
 
 ## Incoming payload
 
-Your server receives `POST` JSON. Respond with **HTTP 200**. There is no HMAC signature on the body.
+Your server receives `POST` JSON. Respond with **HTTP 200**. There is no HMAC signature.
 
 ```rust
-use onlinesim_rs_api::{parse_webhook_json, WebhookPayload, WebhookType};
+use onlinesim_rs_api::{parse_webhook_json, WebhookType};
 
 fn handle(body: &str) -> onlinesim_rs_api::Result<()> {
     let p = parse_webhook_json(body)?;
-    // or: WebhookPayload::parse(body)? / from_slice / from_value
+    // WebhookPayload::parse / from_slice / from_value also work
     assert_eq!(p.webhook_type, WebhookType::ReceivingSms);
     println!("{} → code {}", p.number, p.code);
     Ok(())
@@ -43,7 +54,7 @@ fn handle(body: &str) -> onlinesim_rs_api::Result<()> {
 ```
 
 | Field | Meaning |
-|-------|---------|
+|:------|:--------|
 | `user_id` | Profile id |
 | `country_code` | Dial code of the number |
 | `number` | Phone number |
@@ -53,11 +64,9 @@ fn handle(body: &str) -> onlinesim_rs_api::Result<()> {
 | `time_left` | Remaining time |
 | `operation_id` | Operation id (`tzid`) |
 | `webhook_type` | `receiving_sms` or `rent_sms` |
-| `code` | Extracted OTP / code from the message |
+| `code` | Extracted OTP / code |
 
-Fields may be numbers or strings. Parsers also accept a `{ "data": { ... } }` wrap.
-
-Example body:
+Fields may be numbers or strings. Parsers also accept `{ "data": { ... } }`.
 
 ```json
 {
@@ -74,6 +83,8 @@ Example body:
 }
 ```
 
+---
+
 ## Delivery logs
 
 ```rust
@@ -85,6 +96,13 @@ for row in &page.data {
 
 `GET /api/webhook-logs?page=N` → paginated rows (`id`, `type`, `webhook_url`, `params`, `status`, `error`, …).
 
+---
+
 ## Mock
 
-[`MockOnlineSim`](Mock) supports `profile` (save webhook URL), `getProfile` (`webhook_url`), and `webhook-logs`.
+[MockOnlineSim](Mock) covers `profile` (save URL), `getProfile` (`webhook_url`), and `webhook-logs`.
+
+---
+
+| ← [Free](Free) | [Mock →](Mock) |
+|:--|--:|
