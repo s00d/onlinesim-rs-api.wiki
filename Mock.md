@@ -82,7 +82,7 @@ async fn main() -> onlinesim_rs_api::Result<()> {
         .await?;
 
     let _client = mock.client()?;
-    // Drop flushes; mutations also save under File::lock.
+    // Drop flushes; mutations also save under flock.
     Ok(())
 }
 ```
@@ -91,7 +91,7 @@ async fn main() -> onlinesim_rs_api::Result<()> {
 |:--|:--|
 | Env | `ONLINESIM_MOCK_STATE` |
 | Reset | `MockOnlineSim::reset_state(path)` or delete the file |
-| Locking | `std::fs::File::lock` on load/save (safe for two parallel `cargo run`; Rust **1.89+**) |
+| Locking | exclusive flock on load/save via `fs4` (safe for two parallel `cargo run`) |
 
 ---
 
