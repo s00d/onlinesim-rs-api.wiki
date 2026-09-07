@@ -4,7 +4,7 @@
 
 Local HTTP mock that speaks the OnlineSim JSON protocol — no real numbers, no paid calls. Same module consumers get from crates.io (`features = ["mock"]`).
 
-**On this page:** [Install](#install) · [Example](#example) · [Helpers](#helpers) · [Coverage](#coverage)
+**On this page:** [Install](#install) · [Example](#example) · [Persist](#persist-state) · [Helpers](#helpers) · [Coverage](#coverage)
 
 ---
 
@@ -24,6 +24,8 @@ cargo test --features "mock,blocking"
 ---
 
 ## Example
+
+Ephemeral (tests) — state dies with the process:
 
 ```rust
 use onlinesim_rs_api::mock::{MockOnlineSim, SmsScript};
@@ -61,14 +63,48 @@ Crate tests in `tests/api_mock.rs` use this same API.
 
 ---
 
+## Persist state
+
+Opt-in JSON file for CLI / multi-run workflows. Keeps `balance` / `zbalance` / `income`, `next_tzid`, `ops` (including `polls`), and `webhook_url`.
+
+**Not** persisted: `script_sms` / `fail_no_number` / `fail_balance` (per-run test setup).
+
+```rust
+use onlinesim_rs_api::mock::MockOnlineSim;
+use std::path::PathBuf;
+
+#[tokio::main]
+async fn main() -> onlinesim_rs_api::Result<()> {
+    let mock = MockOnlineSim::builder()
+        .state_path(PathBuf::from("/tmp/onlinesim-mock.json"))
+        // .state_path_from_env()  // reads ONLINESIM_MOCK_STATE
+        .start()
+        .await?;
+
+    let _client = mock.client()?;
+    // Drop flushes; mutations also save under flock.
+    Ok(())
+}
+```
+
+| | |
+|:--|:--|
+| Env | `ONLINESIM_MOCK_STATE` |
+| Reset | `MockOnlineSim::reset_state(path)` or delete the file |
+| Locking | exclusive flock on load/save (safe for two parallel `cargo run`) |
+
+---
+
 ## Helpers
 
 | Method | Purpose |
 |:-------|:--------|
+| `builder()` / `state_path` / `state_path_from_env` | Opt-in persisted state |
+| `reset_state(path)` | Delete state file |
 | `script_sms(SmsScript)` | Queue number + SMS code delivery |
 | `fail_no_number(service)` | Force `NO_NUMBER` on `getNum` |
 | `fail_balance(code)` | Next `getBalance` returns an API error once |
-| `set_balance(...)` | Control `getBalance` |
+| `set_balance(...)` | Control `getBalance` (persisted when path set) |
 | `client()` | Async `Client` pointed at the mock |
 | `client_blocking()` | Blocking client (feature `blocking`) |
 | `base_url()` | Base URL for a custom `ClientBuilder` |
